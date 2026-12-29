@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Reports - HopeHands</title>
+</head>
+<body>
+<div class="admin-wrap">
+    {% include "nav.html" %}
+
+    <h1>Admin Reports &amp; Summary</h1>
+
+    <div class="kpi-grid">
+        {% for k, v in summary.items() %}
+        <div class="kpi-card">
+            <span>{{ k }}</span>
+            <strong>{{ v }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% for name, rows in tables.items() %}
+    <div class="box">
+        <h3>{{ name }}</h3>
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    {% for h in rows[0].keys() %}
+                    <th>{{ h|title }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    {% for v in r %}
+                    <td>{{ v }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No data available yet.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="box">
+        <h3>Export Data as CSV</h3>
+        <div class="toolbar">
+            {% for k, v in M.items() %}
+            <a href="/admin/export/{{ k }}" class="btn-link secondary">{{ v[0] }} CSV</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeHands - Non-Profit Organization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar container">
+        <a href="#home" class="logo">Hope<span>Hands</span></a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#causes">Causes</a>
+            <a href="#events">Events</a>
+            <a href="#impact">Impact</a>
+            <a href="#contact">Contact</a>
+            <a href="#feedback">Feedback</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/admin/login" class="admin-link">Admin</a>
+            <a href="#donate" class="nav-btn">Donate</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <p class="tag">TOGETHER WE CAN MAKE A DIFFERENCE</p>
+                <h1>Small Help.<br><span>Big Change.</span></h1>
+                <p class="hero-lead">
+                    HopeHands is a non-profit organization working to support children,
+                    families, and communities through education, nutritious food, and essential care.
+                </p>
+                <div class="buttons">
+                    <a href="#causes" class="btn primary">Explore Our Causes</a>
+                    <a href="#contact" class="btn secondary">Get Involved</a>
+                </div>
+                <div class="hero-trust">
+                    <span>✓ Transparent Tracking</span>
+                    <span>✓ Reference ID Updates</span>
+                    <span>✓ Community Driven</span>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="heart-circle">♥</div>
+                <h3>Every action matters</h3>
+                <p>Your time, skills, and support create lasting positive change in local communities.</p>
+                <div class="mini-stats">
+                    <div>
+                        <strong>Rs {{ "{:,.0f}".format(stats.total_donations) }}</strong>
+                        <span>Recorded</span>
+                    </div>
+                    <div>
+                        <strong>{{ stats.avg_rating }}/5</strong>
+                        <span>Avg Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="container about-grid">
+            <div>
+                <p class="tag">ABOUT US</p>
+                <h2>Building a better tomorrow together.</h2>
+                <p class="muted">
+                    HopeHands connects compassionate volunteers and generous supporters with
+                    meaningful community projects across education, food security, and family care.
+                </p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-box">
+                    <h4>Our Mission</h4>
+                    <p>Make basic education, food, and essential support accessible to every family in need.</p>
+                </div>
+                <div class="highlight-box">
+                    <h4>How We Work</h4>
+                    <p>Every inquiry receives a unique Reference ID so supporters can track our response transparently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAUSES -->
+    <section id="causes" class="section alt-bg">
+        <div class="container">
+            <p class="tag center">OUR CAUSES</p>
+            <h2 class="center section-title">Where your support goes</h2>
+            <p class="center muted section-subtitle">Focused programs designed for measurable community impact.</p>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="icon-badge">📚</div>
+                    <h3>Education</h3>
+                    <p>Providing learning materials, notebooks, mentoring, and scholarship support for children.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-badge">🍲</div>
+                    <h3>Food Support</h3>
+                    <p>Organizing weekend food drives so families receive nutritious meals and essential supplies.</p>
+                </article>
+                <article class="card">
+                    <div class="icon-badge">🤝</div>
+                    <h3>Community Care</h3>
+                    <p>Supporting local families through volunteer outreach, hygiene kits, and essential resources.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="impact-section">
+        <div class="container">
+            <p class="tag center">OUR IMPACT</p>
+            <h2 class="center section-title">Making every contribution count.</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong>1,200+</strong>
+                    <span>People Supported</span>
+                </div>
+                <div class="stat-card">
+                    <strong>{{ stats.volunteers }}</strong>
+                    <span>Active Volunteers</span>
+                </div>
+                <div class="stat-card">
+                    <strong>{{ stats.donors }}</strong>
+                    <span>Registered Donors</span>
+                </div>
+                <div class="stat-card">
+                    <strong>{{ stats.events }}</strong>
+                    <span>Community Events</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPCOMING EVENTS -->
+    <section id="events" class="section">
+        <div class="container">
+            <p class="tag center">JOIN US</p>
+            <h2 class="center section-title">Upcoming Events</h2>
+            <p class="center muted section-subtitle">Participate in our upcoming drives and volunteer programs.</p>
+
+            <div class="cards-grid">
+                {% for e in upcoming %}
+                <article class="card event-card">
+                    <div class="event-date">{{ e.date }}</div>
+                    <h3>{{ e.title }}</h3>
+                    <p class="event-venue">📍 {{ e.venue }}</p>
+                    <p>{{ e.description }}</p>
+                    <a href="#contact" class="event-cta">Volunteer for this event →</a>
+                </article>
+                {% else %}
+                <p class="center muted">No upcoming events scheduled right now. Check back soon!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- DONATE -->
+    <section id="donate" class="donate-banner">
+        <div class="container donate-flex">
+            <div>
+                <p class="tag">SUPPORT OUR MISSION</p>
+                <h2>Be the reason someone smiles today.</h2>
+                <p>Your generous support helps us sustain our food drives, education camps, and community care programs.</p>
+            </div>
+            <button class="btn primary large" type="button" onclick="openDonateModal()">
+                Donate Now
+            </button>
+        </div>
+    </section>
+
+    <!-- CONTACT & TRACK REPLY -->
+    <section id="contact" class="dark-section">
+        <div class="container dual-forms">
+            <div class="form-panel">
+                <p class="tag">CONTACT US</p>
+                <h2>Want to get involved?</h2>
+                <p class="panel-sub">Send us a message and receive a unique Reference ID to track our reply.</p>
+
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Your Full Name" required>
+                    <input type="email" id="email" placeholder="Your Email Address" required>
+                    <textarea id="message" placeholder="How would you like to help or donate?" required></textarea>
+                    <button class="btn primary full" type="submit" id="contactSubmitBtn">Send Message</button>
+                </form>
+
+                <div id="formMessage" class="status-box" hidden></div>
+            </div>
+
+            <div class="form-panel" id="track-reply">
+                <p class="tag">ADMIN RESPONSE</p>
+                <h2>Check Your Reply</h2>
+                <p class="panel-sub">Enter the email and Reference ID you received after submitting a message.</p>
+
+                <form id="replyForm">
+                    <input type="email" id="replyEmail" placeholder="Enter Your Email" required>
+                    <input type="text" id="reference" placeholder="Enter Reference ID (e.g. HH1A2B3C4D)" required>
+                    <button class="btn primary full" type="submit">Check Reply</button>
+                </form>
+
+                <div id="replyResult" class="status-box" hidden></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="section alt-bg">
+        <div class="container feedback-wrap">
+            <p class="tag center">YOUR VOICE MATTERS</p>
+            <h2 class="center section-title">Share Your Feedback</h2>
+            <p class="center muted section-subtitle">Help us improve our community programs and website experience.</p>
+
+            {% if request.args.get('feedback') == 'ok' %}
+            <div class="alert success">Thank you for your valuable feedback! It has been recorded for our team.</div>
+            {% elif request.args.get('feedback') %}
+            <div class="alert error">Please fill in all feedback fields correctly.</div>
+            {% endif %}
+
+            <form method="post" action="/feedback" class="feedback-form">
+                <div class="form-row">
+                    <input name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <select name="rating" required>
+                    {% for n in range(5, 0, -1) %}
+                    <option value="{{ n }}">{{ "★" * n }}{{ "☆" * (5 - n) }} ({{ n }} / 5)</option>
+                    {% endfor %}
+                </select>
+                <textarea name="comments" placeholder="Write your comments or suggestions..." required></textarea>
+                <button class="btn primary full" type="submit">Send Feedback</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<!-- DONATE MODAL -->
+<div id="donateModal" class="modal-backdrop" hidden onclick="if(event.target===this) closeDonateModal()">
+    <div class="modal-card">
+        <button class="modal-close" type="button" onclick="closeDonateModal()">×</button>
+        <div class="heart-circle small">♥</div>
+        <h3>Support HopeHands</h3>
+        <p class="muted">
+            Online payment gateway integration is not part of this academic prototype version.
+            Please send us a message through the Contact Form with your pledge details, and our
+            team will record your donation and share offline contribution instructions (UPI / Bank Transfer / Cash).
+        </p>
+        <a href="#contact" class="btn primary full" onclick="closeDonateModal()">Go to Contact Form</a>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container footer-flex">
+        <div>
+            <div class="logo">Hope<span>Hands</span></div>
+            <p>Together for a better tomorrow. Built with Python Flask &amp; SQLite.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#causes">Causes</a>
+            <a href="#events">Events</a>
+            <a href="#contact">Contact</a>
+            <a href="/admin/login">Admin Portal</a>
+        </div>
+    </div>
+    <p class="copyright">© 2026 HopeHands Non-Profit Organization. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

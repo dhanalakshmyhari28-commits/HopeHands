@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeHands Admin Dashboard</title>
+</head>
+<body>
+<div class="admin-wrap">
+    {% include "nav.html" %}
+
+    <h1>Dashboard Overview</h1>
+
+    {% if summary %}
+    <div class="kpi-grid">
+        {% for label, value in summary.items() %}
+        <div class="kpi-card">
+            <span>{{ label }}</span>
+            <strong>{{ value }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="box">
+        <h2>Contact Messages</h2>
+
+        {% if messages %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Reference ID</th>
+                    <th>Status</th>
+                    <th>Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr>
+                    <td><strong>{{ msg.name }}</strong></td>
+                    <td>{{ msg.email }}</td>
+                    <td>{{ msg.message }}</td>
+                    <td><code>{{ msg.reference }}</code></td>
+                    <td>
+                        <span class="badge {{ (msg.status or 'Pending')|lower }}">
+                            {{ msg.status or 'Pending' }}
+                        </span>
+                    </td>
+                    <td style="min-width:240px">
+                        {% if msg.reply %}
+                        <div style="font-size:13px;margin-bottom:6px;background:#f0f5f2;padding:8px;border-radius:6px;">
+                            <b>Sent:</b> {{ msg.reply }}
+                        </div>
+                        {% endif %}
+                        <form method="POST" action="/admin/reply">
+                            <input type="hidden" name="reference" value="{{ msg.reference }}">
+                            <textarea name="reply" placeholder="Enter admin reply..." required></textarea>
+                            <button type="submit">Send Reply</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">No messages available yet.</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

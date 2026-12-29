@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+<nav class="admin-nav">
+    <a href="/admin" class="brand">Hope<span>Hands</span> Admin</a>
+    <div class="nav-items">
+        <a href="/admin" class="{{ 'active' if request.path == '/admin' }}">Messages</a>
+        {% for k, v in M.items() %}
+        <a href="/admin/m/{{ k }}" class="{{ 'active' if request.path == '/admin/m/' ~ k }}">{{ v[0] }}</a>
+        {% endfor %}
+        <a href="/admin/reports" class="{{ 'active' if request.path == '/admin/reports' }}">Reports</a>
+        <a href="/" target="_blank">View Site ↗</a>
+        <a href="/admin/logout" class="logout">Logout</a>
+    </div>
+</nav>
